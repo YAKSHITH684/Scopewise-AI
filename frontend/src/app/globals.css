@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Times New Roman", Times, serif;
+  }
+
+  body,
+  input,
+  textarea,
+  select,
+  button {
+    font-family: "Times New Roman", Times, serif;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-card;
+}
