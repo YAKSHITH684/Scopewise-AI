@@ -14,10 +14,14 @@ services:
         value: production
       - key: GROQ_MODEL
         value: llama-3.3-70b-versatile
+      - key: GROQ_WHISPER_MODEL
+        value: whisper-large-v3-turbo
       - key: GROQ_API_KEY
         sync: false
       - key: FRONTEND_URL
         sync: false
+      - key: AUTH_SECRET_KEY
+        generateValue: true
       - key: RATE_LIMIT_REQUESTS
         value: "20"
       - key: RATE_LIMIT_WINDOW_SECONDS
@@ -28,8 +32,9 @@ services:
     runtime: node
     rootDir: frontend
     plan: free
-    buildCommand: npm install && npm run build
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm run start -- -p $PORT
+    healthCheckPath: /
     envVars:
       - key: NODE_ENV
         value: production
